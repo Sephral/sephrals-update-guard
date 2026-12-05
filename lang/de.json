@@ -1,5 +1,12 @@
 {
   "SUG": {
+    "Tips": {
+      "search": "Etwas hakt nach einem Update? „Etwas geht nicht?“ schaltet jeweils die Hälfte der Module aus, bis der Verursacher feststeht.",
+      "ready": "Vor dem Spielabend macht „Bereit für heute Abend?“ einen Probelauf und prüft Fehler und Versionen der angemeldeten Spielenden.",
+      "loadout": "Sichere vor einem Update deine Modulliste: Auf „Kann ich updaten?“ gibt es dafür einen Abschnitt, auch mit Hinweis aufs Backup.",
+      "online": "Auf „Kann ich updaten?“ gibst du eine Foundry-Version ein, und „Neuere Versionen suchen“ bewertet jedes Modul dafür.",
+      "export": "Speichere Modulliste und Bewertung als Datei, etwa für eine Support-Anfrage. Die Knöpfe sind in der Checkliste auf „Kann ich updaten?“."
+    },
     "LANGUAGE": {
       "default": "Wie Foundry",
       "de": "Deutsch",
@@ -576,9 +583,11 @@
     "Sample": {
       "group": {
         "questions": "Rückfragen",
-        "texts": "Kopierte Texte"
+        "texts": "Kopierte Texte",
+        "tips": "Tipps"
       },
       "entry": {
+        "tips": "Tipps (Wusstest du?)",
         "runTrouble": "Probleme gefunden",
         "runOne": "Ein Modul macht Ärger",
         "runTested": "Probelauf ohne Fehler",

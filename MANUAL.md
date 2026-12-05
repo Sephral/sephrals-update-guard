@@ -173,6 +173,7 @@ The last 12 different states are kept in a world setting. A state is saved only 
 | Minutes without a module error | World | How long a start must stay quiet to count as one that ran well |
 | Errors of the players | World | The players' browsers report errors of modules to the GM. On by default |
 | Notice for errors of the players | This device | A quiet notice for the GM when a player's browser reports a new error. On by default |
+| Show tips (Did you know?) | This device | Shows the tip line in the window |
 | Open Update Guard | GM | Opens the window |
 | Run self test | GM | See below |
 | Save debug file | GM | See below |
@@ -205,6 +206,10 @@ One key without a default, set it in Foundry's key settings under Update Guard: 
 | `api.samples()` | The sample windows: the window with its three questions in every state, the search, *Ready for tonight?*, *Report this problem*, the questions and the export text, filled with made-up modules and results. Nothing in them runs a test run, switches a module off, starts a search, asks the network or is saved or counted. Sephral’s Translator lists them so translators see every text in its place |
 | `await api.runSelfTest()` | The self test. |
 | `api.saveDebugFile()` | The debug file. |
+
+## Tips
+
+The Update Guard window shows a quiet line *Did you know?* above the content of the tab, with a tip about a feature that this browser has not used yet in this world. *Show me* switches to the tab and lets the control pulse, *Next tip* moves on, *Hide this tip* drops it for good and *No tips* switches the tips off. The setting *Show tips (Did you know?)* in the module settings (this device only) brings them back. What was used or hidden is kept in the browser only, nothing is sent.
 
 ## Self test
 

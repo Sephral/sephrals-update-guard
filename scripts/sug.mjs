@@ -2,7 +2,7 @@ import {MODULE_ID, TESTED_VERSIONS, setting, t} from "./config.mjs";
 import {registerDebug} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {findConflicts, startConflictWatch} from "./conflicts.mjs";
-import {errorFor, exportData, lastReady, openGuard, refreshGuard, runCheck, startReady, startTrial} from "./guard-app.mjs";
+import {errorFor, exportData, lastReady, openGuard, refreshGuard, runCheck, showTipTarget, startReady, startTrial} from "./guard-app.mjs";
 import {registerHubModule} from "./hub.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {requestVersions, startPlayers, store as playerStore} from "./players.mjs";
@@ -14,6 +14,7 @@ import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
 import {changeLanguage, registerSettings} from "./settings.mjs";
 import {countChanges, diffStates} from "./snapshots.mjs";
 import {collectState, goodAfterMinutes, isRecorder, readHistory, recordStart, settleStart} from "./state.mjs";
+import {registerTips} from "./tips.mjs";
 import {countFeature, registerUsage} from "./usage.mjs";
 import {installProbe, log, startWatch} from "./watch.mjs";
 
@@ -27,6 +28,13 @@ let goodTimer = null;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, [
+    {key: "searchStarted", text: "SUG.Tips.search", show: () => showTipTarget("changes", "[data-action='startSearch']")},
+    {key: "readyRun", text: "SUG.Tips.ready", show: () => showTipTarget("changes", "[data-action='runReady']")},
+    {key: "loadoutSaved", text: "SUG.Tips.loadout", show: () => showTipTarget("check", "[data-section='safety'] summary", "[data-section='safety']")},
+    {key: "onlineCheck", text: "SUG.Tips.online", show: () => showTipTarget("check", "[data-action='online']")},
+    {key: "exportMade", text: "SUG.Tips.export", show: () => showTipTarget("check", "[data-action='exportText']", "[data-section='export']")}
+  ]);
   registerSettings({
     language: value => changeLanguage(value, refreshGuard),
     redraw: refreshGuard,

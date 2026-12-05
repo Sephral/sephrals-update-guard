@@ -24,6 +24,7 @@ import {openReport} from "./report-app.mjs";
 import {openLoadouts, safetyOptions, saveModuleList} from "./safety.mjs";
 import {runTrial} from "./trial.mjs";
 import {storedTrial} from "./trial-data.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {countFeature, markUsed} from "./usage.mjs";
 import {defaultTarget, generationOf, parseTarget} from "./versions.mjs";
 import {log, watchState} from "./watch.mjs";
@@ -313,6 +314,7 @@ export class GuardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender?.(context, options);
     this.element.dataset.sugTheme = setting("theme");
     addSettingsGear(this.element);
+    renderTip(this.element.querySelector(".sug-body"), MODULE_ID, {app: this});
     const input = this.element.querySelector("input[name=target]");
     // A sample window keeps the typed target in its own memory and counts nothing
     const own = this.sampleBundle?.session ?? session;
@@ -954,6 +956,7 @@ export class GuardApp extends HandlebarsApplicationMixin(ApplicationV2) {
       content: content.innerHTML, yes: {label: t("SUG.Search.begin")}, no: {label: t("SUG.Search.not")}, rejectClose: false});
     if ( !sure ) return;
     countFeature(MODULE_ID, "searchStarted");
+    tipUsed(MODULE_ID, "searchStarted");
     await startSearch(found);
   }
 
@@ -1008,6 +1011,7 @@ export class GuardApp extends HandlebarsApplicationMixin(ApplicationV2) {
     session.running = controller;
     session.progress = {done: 0, total: items.length * 2};
     countFeature(MODULE_ID, "onlineCheck");
+    tipUsed(MODULE_ID, "onlineCheck");
     let queued = false;
     const redraw = () => {
       if ( queued ) return;
@@ -1067,6 +1071,7 @@ export class GuardApp extends HandlebarsApplicationMixin(ApplicationV2) {
       foundry.utils.saveDataToFile(exportText(data, t), "text/plain", exportFileName(date, "txt"));
     }
     countFeature(MODULE_ID, "exportMade");
+    tipUsed(MODULE_ID, "exportMade");
     ui.notifications.info(t("SUG.Export.saved", {file: exportFileName(date, kind)}));
   }
 
@@ -1127,7 +1132,10 @@ export class GuardApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onSaveLoadout(event, target) {
     target.disabled = true;
     session.safety = {...(await saveModuleList()), at: new Date().toISOString()};
-    if ( session.safety.ok ) countFeature(MODULE_ID, "loadoutSaved");
+    if ( session.safety.ok ) {
+      countFeature(MODULE_ID, "loadoutSaved");
+      tipUsed(MODULE_ID, "loadoutSaved");
+    }
     if ( isShown(this) ) this.render();
   }
 
@@ -1231,6 +1239,7 @@ export async function startReady() {
   session.ready = null;
   const app = await openGuard();
   countFeature(MODULE_ID, "readyRun");
+  tipUsed(MODULE_ID, "readyRun");
   try {
     const trial = await startTrial();
     session.readyRunning = {phase: "players"};
@@ -1304,6 +1313,30 @@ export async function openGuard({tab} = {}) {
   await instance.render({force: true});
   instance.bringToFront?.();
   return instance;
+}
+
+/**
+ * The "Show me" action of a tip: show a tab of the open window, fold out a section and let a control pulse.
+ * @param {string} tab        The tab that holds the control
+ * @param {string} selector   The control, inside the window
+ * @param {string} [fold]     A details section to open first
+ * @returns {Promise<void>}
+ */
+export async function showTipTarget(tab, selector, fold = null) {
+  if ( !isShown(instance) ) return;
+  if ( (session.tab !== tab) && TABS.includes(tab) ) {
+    session.tab = tab;
+    await instance.render();
+  }
+  const root = instance.element;
+  if ( fold ) root.querySelector(fold)?.setAttribute("open", "");
+  const target = root.querySelector(selector);
+  if ( !target ) return;
+  target.scrollIntoView?.({block: "nearest", behavior: "smooth"});
+  target.classList.remove("sephral-tip-pulse");
+  void target.offsetWidth;
+  target.classList.add("sephral-tip-pulse");
+  setTimeout(() => target.classList.remove("sephral-tip-pulse"), 2600);
 }
 
 /** Redraw the window if it is open. */

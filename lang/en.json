@@ -1,5 +1,12 @@
 {
   "SUG": {
+    "Tips": {
+      "search": "Something broke after an update? \"Something broken?\" switches modules off in halves until the culprit is found, then restores all.",
+      "ready": "Before the session, \"Ready for tonight?\" runs a test run and checks the errors and versions of your connected players.",
+      "loadout": "Save your module list before an update: \"Can I update?\" has a section for it, with a reminder to make a backup.",
+      "online": "On \"Can I update?\" you enter a Foundry version, and \"Look for newer versions\" rates every module for it.",
+      "export": "Save the module list and the rating as a file, for example for a support request. The checklist on \"Can I update?\" has the buttons."
+    },
     "LANGUAGE": {
       "default": "Like Foundry",
       "de": "Deutsch",
@@ -576,9 +583,11 @@
     "Sample": {
       "group": {
         "questions": "Questions",
-        "texts": "Copied texts"
+        "texts": "Copied texts",
+        "tips": "Tips"
       },
       "entry": {
+        "tips": "Tips (Did you know?)",
         "runTrouble": "Trouble found",
         "runOne": "One module in trouble",
         "runTested": "Test run without errors",

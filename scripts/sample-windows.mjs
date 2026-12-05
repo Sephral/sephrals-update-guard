@@ -13,7 +13,8 @@ import {findProblems} from "./problems.mjs";
 import {rateAll} from "./rating.mjs";
 import {ReportApp} from "./report-app.mjs";
 import {WINDOW_KINDS, readyData, sampleBundle, sampleReport} from "./sample-data.mjs";
-import {closeSample, markSample, openSampleDialog, openSampleText, sampleActions, sampleId} from "./samples.mjs";
+import {closeSample, markSample, openSampleDialog, openSampleHtml, openSampleText, sampleActions, sampleId} from "./samples.mjs";
+import {tipListHtml} from "./tips.mjs";
 import {ratingItems} from "./state.mjs";
 
 /** Language key of the label of each entry. */
@@ -211,6 +212,8 @@ export function sampleWindows() {
     {id: "switch-off", group: questions, label: t("SUG.Off.title"), open: () => switchOffQuestion()},
     {id: "export-text", group: t("SUG.Sample.group.texts"), label: entryLabel("exportText"),
       open: () => openSampleText({moduleId: MODULE_ID, id: "export-text", title: entryLabel("exportText"), text: sampleExportText})});
+  entries.push({id: "tips", group: t("SUG.Sample.group.tips"), label: entryLabel("tips"),
+    open: () => openSampleHtml({moduleId: MODULE_ID, id: "tips", title: entryLabel("tips"), body: tipListHtml(MODULE_ID), width: 520})});
   return entries;
 }
 
