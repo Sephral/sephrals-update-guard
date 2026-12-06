@@ -219,7 +219,7 @@ The Update Guard window shows a quiet line *Did you know?* above the content of 
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message. For Update Guard it holds the Foundry and system version, the recorded states with their marks, the counts of errors and deprecated calls per package (no messages), for the errors of the players only how many there are per module and from how many players, how many conflicts of each level there are, and what the watch has installed.
 
-The file contains chat text and whispers. Check it before you share it.
+It starts with a short summary and also lists where the world runs, the errors and warnings of the session from every source and the core and system settings the module depends on. The file contains chat text, whispers and error messages. Check it before you share it.
 
 ## Sephral’s Modules
 
