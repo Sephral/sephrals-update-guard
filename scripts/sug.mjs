@@ -4,6 +4,7 @@ import {saveDebugFile} from "./debug-file.mjs";
 import {findConflicts, startConflictWatch} from "./conflicts.mjs";
 import {errorFor, exportData, lastReady, openGuard, refreshGuard, runCheck, showTipTarget, startReady, startTrial} from "./guard-app.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {requestVersions, startPlayers, store as playerStore} from "./players.mjs";
 import {describeReport, openReport} from "./report-app.mjs";
@@ -28,6 +29,7 @@ let goodTimer = null;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{id: "guard", title: "SUG.Window.title", icon: "fa-solid fa-shield-halved", category: "tech", order: 25, visible: () => game.user.isGM, open: () => openGuard()}]});
   registerTips(MODULE_ID, [
     {key: "searchStarted", text: "SUG.Tips.search", show: () => showTipTarget("changes", "[data-action='startSearch']")},
     {key: "readyRun", text: "SUG.Tips.ready", show: () => showTipTarget("changes", "[data-action='runReady']")},
